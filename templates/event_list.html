@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Афиша{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Афиша событий</h1>
+</div>
+
+<form class="filter-bar" method="get">
+  <input name="q" placeholder="🔍 Поиск по названию..." value="{{ request.GET.q }}">
+  <select name="category">
+    <option value="">Все категории</option>
+    {% for c in categories %}
+      <option value="{{ c.id }}" {% if request.GET.category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <input type="date" name="date_from" value="{{ request.GET.date_from }}" title="Дата от">
+  <input type="date" name="date_to" value="{{ request.GET.date_to }}" title="Дата до">
+  <input type="number" name="price_min" placeholder="Цена от, ₽" value="{{ request.GET.price_min }}">
+  <input type="number" name="price_max" placeholder="Цена до, ₽" value="{{ request.GET.price_max }}">
+  <select name="sort">
+    <option value="">По дате</option>
+    <option value="price" {% if request.GET.sort == "price" %}selected{% endif %}>Дешевле</option>
+    <option value="-price" {% if request.GET.sort == "-price" %}selected{% endif %}>Дороже</option>
+  </select>
+  <button class="btn">Найти</button>
+  <a class="btn" href="{% url 'event_list' %}">Сбросить</a></form>
+
+ <select name="sort">
+  
+ </select>
+
+
+<div class="grid">
+{% for e in events %}
+  <div class="card">
+    {% if e.image %}
+      <img src="{{ e.image.url }}" alt="{{ e.title }}">
+    {% else %}
+      <div class="card-placeholder">🎭</div>
+    {% endif %}
+    <div style="margin-bottom: 0.5rem;">
+      <span class="badge badge-category">{{ e.category.name|default:"Без категории" }}</span>
+    </div>
+    <h3><a href="{% url 'event_detail' e.pk %}">{{ e.title }}</a></h3>
+    <p class="card-meta">📍 {{ e.venue.name }}, {{ e.venue.city }}</p>
+    <p class="card-meta">🗓 {{ e.date|date:"d.m.Y H:i" }}</p>
+    <div class="card-footer">
+      <span class="card-price">{{ e.price|floatformat:2 }} ₽</span>
+      {% if e.is_sold_out %}
+        <b>Sold out</b>
+      {% else %}
+        <span class="badge badge-seats">Мест: {{ e.available_seats }}</span>
+      {% endif %}
+    </div>
+  </div>
+{% empty %}
+  <p class="empty-state">По вашему запросу ничего не найдено 😔</p>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Удалить событие{% endblock %}
+{% block content %}
+<h1>Удалить «{{ item.title }}»?</h1>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn">Да, удалить</button>
+  <a href="{% url 'event_detail' item.pk %}">Отмена</a>
+</form>
+{% endblock %}

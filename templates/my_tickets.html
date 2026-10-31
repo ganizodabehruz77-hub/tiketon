@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Мои билеты{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Мои билеты</h1></div>
+
+<div class="grid">
+{% for b in bookings %}
+  <div class="card">
+    <h3><a href="{% url 'event_detail' b.event.pk %}">{{ b.event.title }}</a></h3>
+    <p class="card-meta">📍 {{ b.event.venue.name }}, {{ b.event.venue.city }}</p>
+    <p class="card-meta">🗓 {{ b.event.date|date:"d.m.Y H:i" }}</p>
+    <p class="card-meta">Билетов: {{ b.seats_count }}</p>
+    <p class="card-meta">Сумма: {{ b.total_price|floatformat:2 }} ₽</p>
+    <p class="card-meta">Статус: {{ b.status }} · Забронировано: {{ b.created_at|date:"d.m.Y H:i" }}</p>
+    {% if b.status == 'confirmed' %}
+      <form method="post" action="{% url 'cancel_booking' b.pk %}">
+        {% csrf_token %}
+        <button class="btn btn-danger">Отменить</button>
+      </form>
+    {% endif %}
+  </div>
+{% empty %}
+  <p class="empty-state">У вас пока нет броней</p>
+{% endfor %}
+</div>
+
+<div class="surface-card" style="margin-top: 2rem;">
+  <p><strong>Всего билетов куплено:</strong> {{ totals.tickets|default:0 }}</p>
+  <p><strong>Общая сумма:</strong> {{ totals.money|default:0 }} ₽</p>
+</div>
+{% endblock %}

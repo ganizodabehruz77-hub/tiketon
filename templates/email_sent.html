@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Проверьте почту{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+  <div class="surface-card" style="text-align: center;">
+    <div style="font-size: 3.2rem; margin-bottom: 0.75rem;">✉️</div>
+    <h1>Проверьте почту</h1>
+    <p class="surface-subtitle" style="margin-top: 0.75rem;">
+      Мы отправили письмо со ссылкой подтверждения. Пока работает консольная почта, письмо смотрите в терминале, где запущен <code>runserver</code>.
+    </p>
+    <a class="btn btn-secondary btn-block" href="{% url 'event_list' %}">Вернуться к афише</a>
+  </div>
+</div>
+{% endblock %}
