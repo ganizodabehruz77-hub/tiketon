@@ -1,2 +1,4 @@
-.venv
-dp.sqlite3git branch -M main
+.venv/
+.env
+__pycache__/
+*.pyc
